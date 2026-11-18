@@ -1,6 +1,6 @@
 {
   "name": "end-go",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "/start sets a project up, /end closes a session leaving it ready to resume, /go picks it up in the next one",
   "author": {
     "name": "Willy Fernandes"
