@@ -24,7 +24,7 @@ function engine(on: On, files: Record<string, { mtimeMs: number; width: number; 
   on('fs.exists', () => ({ value: true }))
   on('process.run', (_, e) => {
     const [command, ...args] = e.argv
-    if (command === 'open') opened.push(args[0] ?? '')
+    if (command === 'open') opened.push(args.join(' '))
     if (command === 'sips' && args[0] === '-g') {
       const path = args.at(-1) ?? ''
       const file = files[path] ?? (path.startsWith('/tmp/T/') ? { width: 480, height: 300 } : undefined)
@@ -63,6 +63,18 @@ test('a new screenshot shows small under its call and opens on a press', async (
 
   await ui.press({ key: 'open-0' })
   expect(opened).toEqual(['/Users/w/Desktop/home.png'])
+  await ui.unmount()
+})
+
+test('the folder button shows the picture selected in its folder', async ($, on) => {
+  const { ids, opened } = engine(on, { '/Users/w/Desktop/home.png': { mtimeMs: 10_500, width: 1440, height: 900 } })
+  const command = 'screencapture -x ~/Desktop/home.png'
+  await $.tool.call({ tool: 'Bash', command })
+
+  const ui = await $.ui.mount({ ...row(ids[0] ?? '', 'Bash', { command }), surface: 'terminal' })
+  expect((await ui.find({ type: 'Button', key: 'folder-0' }))?.props.label).toBe('pasta')
+  await ui.press({ key: 'folder-0' })
+  expect(opened).toEqual(['-R /Users/w/Desktop/home.png'])
   await ui.unmount()
 })
 

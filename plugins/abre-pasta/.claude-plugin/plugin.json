@@ -1,0 +1,10 @@
+{
+  "name": "abre-pasta",
+  "version": "0.1.0",
+  "description": "A button under each reply that names a file or folder, opening that folder in the Finder",
+  "author": {
+    "name": "Willy Fernandes"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/itswilly1/willy-mods"
+}

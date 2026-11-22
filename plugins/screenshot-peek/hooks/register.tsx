@@ -148,6 +148,16 @@ async function openPicture($: EngineInterface, path: string): Promise<void> {
   if (opened === undefined || opened.exitCode !== 0) $.ui.toast(`Não consegui abrir ${basename(path)}`)
 }
 
+// The folder the picture is in, opened in the Finder with the picture selected.
+async function revealPicture($: EngineInterface, path: string): Promise<void> {
+  if (!(await $.fs.exists(path).catch(() => false))) {
+    $.ui.toast(`${basename(path)} não existe mais`)
+    return
+  }
+  const opened = await $.process.run(['open', '-R', path]).catch(() => undefined)
+  if (opened === undefined || opened.exitCode !== 0) $.ui.toast(`Não consegui abrir a pasta de ${basename(path)}`)
+}
+
 async function strip($: EngineInterface, e: ResolveInput, list: readonly Shot[]) {
   const { Box, Text, Button } = $.ui.resolve(e)
   // Pictures are the terminal's alone (kitty graphics in Ghostty and kitty, iTerm2).
@@ -174,11 +184,18 @@ async function strip($: EngineInterface, e: ResolveInput, list: readonly Shot[])
           ) : (
             <Text dimColor>{basename(shot.path)}</Text>
           )}
-          <Button
-            key={`open-${i}`}
-            label={isMany ? `abrir ${i + 1}` : 'abrir'}
-            onPress={() => openPicture($, shot.path)}
-          />
+          <Box flexDirection="row" columnGap={1}>
+            <Button
+              key={`open-${i}`}
+              label={isMany ? `abrir ${i + 1}` : 'abrir'}
+              onPress={() => openPicture($, shot.path)}
+            />
+            <Button
+              key={`folder-${i}`}
+              label={isMany ? `pasta ${i + 1}` : 'pasta'}
+              onPress={() => revealPicture($, shot.path)}
+            />
+          </Box>
         </Box>
       ))}
     </Box>

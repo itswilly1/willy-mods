@@ -13,7 +13,7 @@
     {
       "name": "screenshot-peek",
       "source": "./plugins/screenshot-peek",
-      "description": "Small thumbnails of the screenshots Claude takes or reads, with a button that opens them"
+      "description": "Small thumbnails of the screenshots Claude takes or reads, with buttons that open them or their folder"
     },
     {
       "name": "mac-app-runner",
@@ -39,6 +39,11 @@
       "name": "marca-pergunta",
       "source": "./plugins/marca-pergunta",
       "description": "Your own questions in a soft yellow highlighter"
+    },
+    {
+      "name": "abre-pasta",
+      "source": "./plugins/abre-pasta",
+      "description": "A button under each reply that names a file or folder, opening that folder in the Finder"
     }
   ],
   "description": "Willy's Claude Code mods"
