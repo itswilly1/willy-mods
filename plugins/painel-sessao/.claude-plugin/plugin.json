@@ -1,0 +1,11 @@
+{
+  "name": "painel-sessao",
+  "version": "0.1.0",
+  "description": "/sessao opens a pane beside the chat with this session's files, checks, git, screenshots and links",
+  "types": "./types/index.d.ts",
+  "author": {
+    "name": "Willy Fernandes"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/itswilly1/willy-mods"
+}

@@ -16,6 +16,7 @@ Mods for [Claude Code](https://claude.com/claude-code): plugins whose hooks are 
 | [`spinner-ptbr`](plugins/spinner-ptbr) | Portuguese spinner words ("Matutando…", "Garimpando…") and turn line ("✻ Garimpou por 1m 4s"). |
 | [`marca-pergunta`](plugins/marca-pergunta) | Draws each question you typed in a soft yellow highlighter, so it stands out from Claude's replies. Messages from tasks, agents and teammates keep their usual look. |
 | [`abre-pasta`](plugins/abre-pasta) | Under each reply that names a file or folder that exists (`~/…`, `/…` or relative to the project, in prose, a code span or a link), a `pasta <name>` button that opens that folder in the Finder with the file selected, one per folder, up to 4. Code blocks and URLs are left out. macOS (`open -R`). |
+| [`painel-sessao`](plugins/painel-sessao) | `/sessao` opens a pane beside the chat with what this session did: the last build, tests, lint, type check and validate with ✔/✘, their counts and a `ver` for the output; the git branch, what has no commit and the session's commits; and three tabs, Arquivos (files created, edited or read, with `abrir`, `pasta` and a `diff` since the session started), Prints (pictures made or read, small on terminals that show images) and Links (addresses in the answers, opened in the browser). It keeps everything in the session's memory and writes nothing in the project. macOS. |
 
 The mods speak Brazilian Portuguese. Two bands at once:
 

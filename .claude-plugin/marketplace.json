@@ -44,6 +44,11 @@
       "name": "abre-pasta",
       "source": "./plugins/abre-pasta",
       "description": "A button under each reply that names a file or folder, opening that folder in the Finder"
+    },
+    {
+      "name": "painel-sessao",
+      "source": "./plugins/painel-sessao",
+      "description": "/sessao opens a pane beside the chat with this session's files, checks, git, screenshots and links"
     }
   ],
   "description": "Willy's Claude Code mods"
