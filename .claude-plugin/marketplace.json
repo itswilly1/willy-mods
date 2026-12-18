@@ -13,7 +13,7 @@
     {
       "name": "screenshot-peek",
       "source": "./plugins/screenshot-peek",
-      "description": "Small thumbnails of the screenshots Claude takes or reads, with buttons that open them or their folder"
+      "description": "Small thumbnails of the screenshots Claude takes, and buttons that open them or their folder, also under the pictures Claude reads"
     },
     {
       "name": "mac-app-runner",

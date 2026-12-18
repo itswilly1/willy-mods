@@ -7,6 +7,11 @@ export type Shot = {
   /** The cells the thumbnail takes. */
   columns: number
   rows: number
+  /**
+   * True for a picture Claude read: Claude Code draws that one itself, so the
+   * mod adds only its buttons. Absent on shots kept by an older version.
+   */
+  drawnByClaude?: boolean
 }
 
 declare module 'claude-code' {

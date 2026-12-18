@@ -1,7 +1,7 @@
 {
   "name": "screenshot-peek",
-  "version": "0.2.0",
-  "description": "Small thumbnails of the screenshots Claude takes or reads, with buttons that open them or their folder",
+  "version": "0.3.0",
+  "description": "Small thumbnails of the screenshots Claude takes, and buttons that open them or their folder, also under the pictures Claude reads",
   "types": "./types/index.d.ts",
   "author": {
     "name": "Willy Fernandes"

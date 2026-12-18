@@ -139,6 +139,24 @@ async function keep($: EngineInterface, id: string, paths: readonly string[]): P
   await update($, memberOf(shots, { requestId: id }), () => list)
 }
 
+// Claude Code draws a picture Claude read itself, so there is no thumbnail to make.
+async function keepRead($: EngineInterface, id: string, path: string): Promise<void> {
+  const shot: Shot = { path, thumb: null, columns: 0, rows: 0, drawnByClaude: true }
+  await update($, memberOf(shots, { requestId: id }), () => [shot])
+}
+
+// One entry per picture: a command that wrote it and a Read of it are the same
+// file. If Claude read it, Claude Code already draws it.
+function onePerPicture(list: readonly Shot[]): Shot[] {
+  const byPath = new Map<string, Shot>()
+  for (const shot of list) {
+    const had = byPath.get(shot.path)
+    if (had === undefined) byPath.set(shot.path, shot)
+    else if (shot.drawnByClaude === true) byPath.set(shot.path, { ...had, drawnByClaude: true })
+  }
+  return [...byPath.values()]
+}
+
 async function openPicture($: EngineInterface, path: string): Promise<void> {
   if (!(await $.fs.exists(path).catch(() => false))) {
     $.ui.toast(`${basename(path)} não existe mais`)
@@ -164,7 +182,9 @@ async function strip($: EngineInterface, e: ResolveInput, list: readonly Shot[])
   const Image = e.surface === 'terminal' ? $.ui.resolve(e).Image : undefined
   const drawable = await Promise.all(
     list.map(async shot =>
-      Image !== undefined && shot.thumb !== null ? $.fs.exists(shot.thumb).catch(() => false) : false,
+      Image !== undefined && shot.thumb !== null && shot.drawnByClaude !== true
+        ? $.fs.exists(shot.thumb).catch(() => false)
+        : false,
     ),
   )
   const isMany = list.length > 1
@@ -181,7 +201,8 @@ async function strip($: EngineInterface, e: ResolveInput, list: readonly Shot[])
               rows={shot.rows}
               alt={basename(shot.path)}
             />
-          ) : (
+          ) : shot.drawnByClaude === true && !isMany ? null : (
+            // The name tells which buttons are whose when Claude Code draws the pictures.
             <Text dimColor>{basename(shot.path)}</Text>
           )}
           <Box flexDirection="row" columnGap={1}>
@@ -238,7 +259,7 @@ export const register: Register = on => {
   on('tool.call', { tool: 'Read' }, async ($, e, next) => {
     const ran = await next(e)
     if (ran.deny !== undefined || ran.isError === true || !IMAGE.test(e.file_path)) return ran
-    await keep($, e.tool_use_id, [e.file_path])
+    await keepRead($, e.tool_use_id, e.file_path)
     return ran
   }).catch(passThrough)
 
@@ -272,7 +293,7 @@ export const register: Register = on => {
     return (
       <Box flexDirection="column">
         {group}
-        {await strip($, e, list.slice(0, 6))}
+        {await strip($, e, onePerPicture(list).slice(0, 6))}
       </Box>
     )
   })

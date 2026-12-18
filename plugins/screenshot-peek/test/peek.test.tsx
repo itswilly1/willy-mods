@@ -89,13 +89,60 @@ test('a picture the command only names is not shown', async ($, on) => {
   await ui.unmount()
 })
 
-test('a picture Claude reads shows too, cut to its top when tall', async ($, on) => {
+test('a tall screenshot is cut to its top', async ($, on) => {
+  const path = '/Users/w/Desktop/page.png'
+  const { ids } = engine(on, { [path]: { mtimeMs: 10_500, width: 1210, height: 1770 } })
+  const command = `screencapture -x ${path}`
+  await $.tool.call({ tool: 'Bash', command })
+
+  const ui = await $.ui.mount({ ...row(ids[0] ?? '', 'Bash', { command }), surface: 'terminal' })
+  expect((await ui.find({ type: 'Image' }))?.props.rows).toBe(6)
+  await ui.unmount()
+})
+
+test('a picture Claude reads gets only the buttons, since Claude Code draws it', async ($, on) => {
   const path = '/Users/w/Desktop/Captura de Tela 2026-11-06 às 17.10.02.png'
-  const { ids } = engine(on, { [path]: { mtimeMs: 1_000, width: 1210, height: 1770 } })
+  const { ids, opened } = engine(on, { [path]: { mtimeMs: 1_000, width: 1210, height: 1770 } })
   await $.tool.call({ tool: 'Read', file_path: path })
 
   const ui = await $.ui.mount({ ...row(ids[0] ?? '', 'Read', { file_path: path }), surface: 'terminal' })
-  expect((await ui.find({ type: 'Image' }))?.props.rows).toBe(6)
+  expect(await ui.find({ type: 'Image' })).toBeUndefined()
+  expect(await ui.find({ type: 'Text', text: /Captura/ })).toBeUndefined()
+  expect((await ui.find({ type: 'Button', key: 'open-0' }))?.props.label).toBe('abrir')
+  await ui.press({ key: 'open-0' })
+  expect(opened).toEqual([path])
+  await ui.unmount()
+})
+
+test('a picture a command wrote and Claude then read shows once in the folded group', async ($, on) => {
+  const path = '/tmp/teste.png'
+  const { ids } = engine(on, { [path]: { mtimeMs: 10_100, width: 480, height: 270 } })
+  const command = `python3 make.py ${path}`
+  await $.tool.call({ tool: 'Bash', command })
+  await $.tool.call({ tool: 'Read', file_path: path })
+
+  const call = (id: string, tool: string, input: unknown) => ({
+    tool_use_id: id,
+    tool,
+    input,
+    isRunning: false,
+    isErrored: false,
+    isInterrupted: false,
+  })
+  const ui = await $.ui.mount({
+    plugin: 'screenshot-peek',
+    component: 'ToolGroup',
+    requestId: 'group',
+    props: {
+      calls: [call(ids[0] ?? '', 'Bash', { command }), call(ids[1] ?? '', 'Read', { file_path: path })],
+      isActive: false,
+      isExpanded: false,
+    },
+    surface: 'terminal',
+  })
+  expect(await ui.find({ type: 'Image' })).toBeUndefined()
+  expect(await ui.findAll({ type: 'Button' })).toHaveLength(2)
+  expect((await ui.find({ type: 'Button', key: 'open-0' }))?.props.label).toBe('abrir')
   await ui.unmount()
 })
 
