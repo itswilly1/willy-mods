@@ -49,6 +49,11 @@
       "name": "painel-sessao",
       "source": "./plugins/painel-sessao",
       "description": "/sessao opens a pane beside the chat with this session's files, checks, git, screenshots and links"
+    },
+    {
+      "name": "openai-image",
+      "source": "./plugins/openai-image",
+      "description": "Skill that lets Claude generate and edit images through your own OpenAI API key, kept in the macOS Keychain"
     }
   ],
   "description": "Willy's Claude Code mods"
