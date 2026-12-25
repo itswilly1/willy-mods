@@ -11,8 +11,9 @@ Script: `python3 "${CLAUDE_SKILL_DIR}/scripts/image.py"` (só biblioteca padrão
 Cada imagem é cobrada na conta do usuário. Nunca gere sem o OK dele.
 
 1. Rode o comando completo com `--dry-run`: ele valida as opções e estima o custo sem chamar a API.
-2. Mostre em poucas linhas: o que vai gerar, quantas imagens, tamanho, qualidade e custo estimado. Se for enviar uma imagem de referência, diga qual: ela vai para os servidores da OpenAI.
-3. Espere o OK. Ele vale para aquele lote; uma nova rodada pede outro, a não ser que o usuário tenha aprovado um limite.
+2. Mostre em poucas linhas: o que vai gerar, quantas imagens e o tamanho. Se for enviar uma imagem de referência, diga qual: ela vai para os servidores da OpenAI.
+3. Pergunte sempre qual qualidade o usuário quer, com o custo estimado de cada uma (`low`, `medium`, `high`, `xhigh`, `max`) e `medium` como a recomendada. Se ele só disser "ok" sem escolher, use `medium`. Se já disse a qualidade no pedido, só confirme o custo.
+4. Espere a resposta. Ela vale para aquele lote; uma nova rodada pede outra, a não ser que o usuário tenha aprovado um limite.
 
 ## Comandos
 
@@ -36,7 +37,7 @@ O formato sai da extensão de `--out`: `.png`, `.jpg` ou `.webp`. O script nunca
 
 ## Como trabalhar
 
-- Comece com `low` para acertar a composição e suba a qualidade só na versão final.
+- Quando a composição ainda for incerta, sugira um rascunho em `low` antes da versão final.
 - Grave no scratchpad da sessão. Leve para o projeto só a imagem que o usuário aprovar, no lugar onde o projeto guarda imagens.
 - No prompt, diga assunto, estilo, enquadramento, luz, cores e o que deve ficar de fora. Texto dentro da imagem vai entre aspas, exatamente como deve aparecer.
 - Depois de gerar, abra a imagem com Read e confira antes de mostrar: texto escrito certo, mãos, bordas, fundo. Diga os defeitos que achar.
