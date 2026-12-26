@@ -4,27 +4,29 @@ Mods do Claude Code do marketplace `willy-mods`. Cada mod fica em `plugins/<nome
 
 ## Onde paramos
 
-*Atualizado em 2026-11-22.*
+*Atualizado em 2026-12-25.*
 
 ### Pronto nesta sessão
 
-- `9d7ccba`: **`abre-pasta` 0.1.0** (novo) e **`screenshot-peek` 0.2.0**.
-  - `abre-pasta`: embaixo de cada resposta que cita um arquivo ou uma pasta que existe, põe um botão `pasta <nome>` que abre o Finder com o arquivo selecionado (`open -R`). Se o caminho for de uma pasta, abre a própria pasta.
-  - `screenshot-peek`: a miniatura ganhou um botão `pasta` ao lado do `abrir`.
-- `8789bfa`: **`painel-sessao` 0.1.0** (novo). O `/sessao` abre um painel ao lado do chat com:
-  - **Verificação:** o último build, teste, lint, tipos e validate, com ✔/✘, as contagens e um botão `ver`.
-  - **Git:** a branch, o que está sem commit e os commits da sessão.
-  - **Abas:** Arquivos (`abrir`, `pasta` e `diff` desde o começo da sessão), Prints (miniaturas) e Links (URLs das respostas).
-- Os três estão instalados no escopo de usuário a partir desta pasta. Ainda não foram vistos numa sessão real, só nos testes.
+- `c55b340` e `62d68ef`: **`openai-image` 0.1.1** (nova skill). Gera e edita imagens pela API da OpenAI, com a chave do usuário.
+  - O script é `skills/openai-image/scripts/image.py`, em Python, só com a biblioteca padrão. O modelo padrão é o `gpt-image-2.6-sunburst`.
+  - A chave fica no Keychain, item `openai-api-key`. O `key check` confere a chave sem custo.
+  - Chega às 3 contas por symlink em `skills/`, como o `end-go`. Não instale como plugin: duplicaria.
+  - Testada de verdade com uma imagem em `medium` (US$ 0,044). O `edit` só foi testado com a API simulada.
+- Fora deste repositório: o `CLAUDE.md` global aponta para a skill, e a nota `GitHub.md` do Vault lista os repositórios e os mods. Um mod novo entra também nessa lista.
+
+Antes desta sessão: `abre-pasta` 0.1.0 (`9d7ccba`), `painel-sessao` 0.1.0 (`8789bfa`) e `screenshot-peek` 0.3.0 (`7bb49d6`).
 
 ### Pela metade
 
 - Nada no código.
-- Falta a conferência visual dos três mods depois de reiniciar o Claude Code.
+- Não há registro da conferência visual do `abre-pasta` e do `painel-sessao` numa sessão real.
 
 ### Decisões
 
 Do usuário:
+- `openai-image`: sempre perguntar a qualidade antes de gerar, com `medium` como padrão. Fica neste repositório, junto dos mods.
+- Os projetos que só existem no Mac continuam sem repositório no GitHub.
 - O botão abre a **pasta**, não o arquivo.
 - O `screenshot-peek` mantém o `abrir` como estava e ganha o `pasta`.
 - O painel é **por sessão**, com as seções Arquivos, Verificação, Git, Prints e Links.
@@ -32,6 +34,7 @@ Do usuário:
 - O usuário quer mods leves, que não gravem arquivos nos projetos.
 
 Minhas (o usuário ainda não opinou):
+- `openai-image`: mostra o custo de cada qualidade na pergunta, nunca sobrescreve um arquivo e envia as imagens de referência com nome neutro. Os preços estão fixos no script, conferidos em 2026-12-25.
 - `abre-pasta`:
   - O botão fica no fim do bloco da resposta, e não no próprio caminho, porque um link clicável só funcionaria em tela cheia.
   - Blocos de código e URLs são ignorados.
@@ -50,7 +53,7 @@ Minhas (o usuário ainda não opinou):
 
 ### Próximo passo
 
-Reiniciar o Claude Code e conferir três coisas: o botão do `abre-pasta` numa resposta que cita um caminho, o `pasta` no `screenshot-peek` e o `/sessao` (as abas, o `diff`, o `ver`, as miniaturas). Depois, corrigir o que estiver estranho.
+Conferir na tela o botão do `abre-pasta`, numa resposta que cita um caminho, e o `/sessao` (as abas, o `diff`, o `ver`, as miniaturas). Depois, corrigir o que estiver estranho.
 
 ### Comandos para conferir
 
@@ -58,11 +61,12 @@ Reiniciar o Claude Code e conferir três coisas: o botão do `abre-pasta` numa r
 claude plugin validate plugins/<mod>   # também faz o type-check (erros TS aparecem como aviso)
 claude plugin test plugins/<mod>
 claude plugin validate .               # o marketplace
+python3 -B plugins/openai-image/test/test_image.py   # a skill, sem rede nem Keychain
 ```
 
-Último resultado (2026-11-22):
-- `validate`: ✔ nos três mods, com 0 erros TS.
-- `test`: abre-pasta 8/8, screenshot-peek 6/6, painel-sessao 10/10.
+Último resultado:
+- 2026-12-25: `validate` ✔ no `openai-image` e no marketplace; testes do `openai-image` 7/7.
+- 2026-11-22: abre-pasta 8/8, painel-sessao 10/10.
 
 Depois de mudar um mod já instalado:
 1. Suba o `version` no `plugin.json`.
@@ -74,12 +78,12 @@ Um mod novo se instala com `claude plugin install <mod>@willy-mods --scope user`
 
 ### No ar
 
-- Nada foi enviado. Há três commits à frente do `origin/main`: `9141005` (da sessão anterior), `9d7ccba` e `8789bfa`.
-- Localmente, os mods instalados leem direto de `plugins/`.
+- Nada foi enviado: os commits desde o `9141005` estão só no Mac (`git log @{u}..HEAD`).
+- O `abre-pasta` e o `painel-sessao` estão instalados só na conta pessoal; os outros mods, nas 3.
 
 ### Depende do usuário
 
-- Reiniciar e testar os três mods na tela.
+- Testar o `abre-pasta` e o `/sessao` na tela.
 - Decidir se os botões do `abre-pasta` ficam em cor fraca ou normal.
 - Decidir se o painel deve abrir sozinho em tela cheia.
 - Pedir o push, quando quiser.
