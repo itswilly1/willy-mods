@@ -26,6 +26,16 @@ The mods speak Brazilian Portuguese. Two bands at once:
   1 shell em segundo plano · Build do projeto 3m    /tasks para ver
 ```
 
+## MCP servers
+
+These run in the Claude desktop app, not as plugins, so they are not in the marketplace.
+
+| Server | What it does |
+| --- | --- |
+| [`imagens-openai`](mcp/imagens-openai) | A local stdio server that generates and edits images through the OpenAI API with your own key, read from the macOS Keychain (item `openai-api-key`). It returns a preview and the real cost, stops at a daily ceiling in US$, and hands back an id when an image takes more than 40 seconds. The folders it reads and writes are set in `src/environment.js`: change them to yours. Needs Node 20+ and macOS (`security`, `sips`). |
+
+To install one, run `npm ci --omit=dev` in its folder and add it to `mcpServers` in `claude_desktop_config.json`, with the full path of `node` as `command` and the full path of `src/index.js` in `args`.
+
 ## Install
 
 At the prompt of a terminal session, with the mod's name from the table:

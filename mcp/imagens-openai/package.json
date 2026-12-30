@@ -1,0 +1,22 @@
+{
+  "name": "mcp-imagens",
+  "version": "1.0.0",
+  "description": "Local MCP server (stdio only) that generates and edits images with the OpenAI API",
+  "private": true,
+  "type": "module",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test 'test/*.test.js'"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.6.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.6.0"
+  }
+}

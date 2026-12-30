@@ -2,6 +2,8 @@
 
 Mods do Claude Code do marketplace `willy-mods`. Cada mod fica em `plugins/<nome>` e é listado em `.claude-plugin/marketplace.json` e na tabela do `README.md`.
 
+Servidores MCP do app do Claude ficam em `mcp/<nome>`, fora do marketplace. O `mcp/imagens-openai` é cópia do commit `b0bbefb` de `~/Developer/web/mcp-imagens`, que é o que o app usa.
+
 ## Onde paramos
 
 *Atualizado em 2026-12-25.*
